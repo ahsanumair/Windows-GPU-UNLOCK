@@ -7,6 +7,7 @@ Contributor tooling: [entry-point inventory and cleanup proposal](docs/ENTRYPOIN
 Experimental UEFI GPU unlock and direct Windows handoff, expanded through
 community contributions.
 
+[![Download v0.3.2 Release](https://img.shields.io/badge/Download-v0.3.2-2E7D32?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)
 [![Join our Discord community](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WjKsjEqxF)
 [![View compatibility and supported configurations](https://img.shields.io/badge/Compatibility-455A64?style=for-the-badge)](docs/COMPATIBILITY.en.md)
 [![Contribute research and improvements](https://img.shields.io/badge/Contribute-37474F?style=for-the-badge&logo=github&logoColor=white)](docs/CONTRIBUTING.en.md)
@@ -41,7 +42,7 @@ This prints hardware/driver information; it does not unlock, change settings or 
 For an integrated, end-to-end management experience within Windows, use the **Windows GPU UNLOCK Management Utility**:
 
 - **Windows Installer (Standalone Setup)**:
-  Build or run `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` (via `.\installer\build-installer.ps1`) to install the utility with Start Menu/Desktop shortcuts, native launcher (`GpuUnlockUtility.exe`), and optional `gpu-unlock` CLI on `PATH`. See [Installer Guide](installer/README.md).
+  Download `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` from the [Windows GPU UNLOCK v0.3.2 Release](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2) (or build locally via `.\installer\build-installer.ps1`) to install the utility with Start Menu/Desktop shortcuts, native launcher (`GpuUnlockUtility.exe`), and optional `gpu-unlock` CLI on `PATH`. See [Installer Guide](installer/README.md).
 
 - **One-Click Batch Launcher**:
   ```bat
@@ -118,10 +119,11 @@ distinguishes maintainer tests from contributor reports. Results concern their
 recorded builds; later main-branch hardening has host/build checks, **not a new
 physical boot or recovery test**.
 
-The latest tagged release, **v0.3.1, is a source-only pre-release**. This source
-tree has changes beyond that tag, including the USB route and X870 profile; those
-are not a newly published release. Build locally with your own partition GUIDs.
-Firmware assets and private, partition-specific EFI binaries are not bundled.
+The latest release is [**Windows GPU UNLOCK v0.3.2**](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2),
+which includes the Windows Setup Installer for the GUI/CLI Management Utility and
+the standalone collector archive. Custom internal/local bootloaders still need to
+be built locally with your own partition GUIDs; firmware assets and private,
+partition-specific EFI binaries are not bundled.
 
 [All reported working setups and profile coverage](docs/CONFIRMED-SETUPS.en.md) · [Complete issue audit](docs/ISSUE-AUDIT.en.md).
 
