@@ -180,6 +180,8 @@ The modern dark-themed WPF interface is structured into seven distinct tabs alon
 ### Tab 1: System & GPU Audit
 Inspects host platform topology and determines target GPU eligibility:
 
+![System & GPU Audit](../../docs/images/utility-system-audit.png)
+
 - **Host Platform Details**: Motherboard manufacturer, board model, BIOS release version, CPU model, and Windows build number.
 - **GPU Controller & PCI Details**:
   - Detected GPU model name
@@ -193,6 +195,8 @@ Inspects host platform topology and determines target GPU eligibility:
 
 ### Tab 2: Pre-Flight Safety
 Before attempting any UEFI boot unlock, six critical safety checks and prerequisites are evaluated:
+
+![Pre-Flight Safety](../../docs/images/utility-preflight-safety.png)
 
 1. **UEFI Secure Boot**:
    - Status: `[OK]` (Disabled) or `[FAIL]` (Enabled).
@@ -223,6 +227,8 @@ Before attempting any UEFI boot unlock, six critical safety checks and prerequis
 
 ### Tab 3: USB Unlock Deployer (Recommended Route)
 Stages either a standard pre-compiled unlock bootloader or guides you through the intelligent **Two-Step Headless Deployment Workflow** tailored specifically to your PC:
+
+![USB Unlock Deployer](../../docs/images/utility-usb-deployer.png)
 
 #### Intelligent Route Selection:
 - **Standard Proven Profiles**: For reference systems matching proven hardware profiles, clicking **Stage Unlock Files to Selected USB** writes the pre-compiled `BOOTX64.EFI` and firmware assets directly.
@@ -265,6 +271,8 @@ Configures an internal dedicated secondary EFI System Partition (ESP) on interna
 ### Tab 5: Offline Compatibility Checker & Analyser
 Performs read-only inspection of pre-boot EFI capture artifacts (`DIAGnn.TXT`, `IMGnn.BIN`, `PROM.BIN`) using the project's multi-engine analysis suite:
 
+![Offline Compatibility Checker](../../docs/images/utility-offline-checker.png)
+
 #### How to Run an Analysis:
 1. In **Capture Folder**, specify the path where captures are stored (e.g. `D:\RTX3090-UNLOCK` or `C:\captures`).
 2. Or click **Auto-Detect on USB** to scan all connected USB drives automatically for EFI capture directories.
@@ -297,6 +305,8 @@ Located in the expandable panel at the bottom of Tab 5:
 ### Tab 6: Verification & Telemetry
 After booting through the unlock bootloader into Windows, use this tab to verify the unlock through a robust **dual-check verification architecture** and inspect real-time GPU health:
 
+![Verification & Telemetry](../../docs/images/utility-telemetry.png)
+
 #### 1. CHECK 1: Hardware Register Verification (UEFI NVRAM & Bootloader Session)
 - **Direct Hardware Register Verification**: Confirms that strapping registers (`SS0 = 0x88888888 | SS1 = 0x00000008` in unlocked state vs. `SS0 = 0x25204022 | SS1 = 0x7` in stock state) were successfully latched during the boot transaction.
 - **UEFI NVRAM Runtime Variable Priority**: Queries the UEFI runtime environment variable `GpuUnlockState` directly from firmware memory via Win32 `GetFirmwareEnvironmentVariableW`, allowing hardware register verification even if the boot USB stick has been unplugged.
@@ -321,6 +331,8 @@ After booting through the unlock bootloader into Windows, use this tab to verify
 
 ### Tab 7: Emergency Recovery
 Provides a 1-click failsafe mechanism to revert any bootloader adjustments:
+
+![Emergency Recovery](../../docs/images/utility-recovery.png)
 
 - **Restore Windows Boot Manager (1-Click)**:
   - Invokes `bcdedit` and UEFI NVRAM commands to place Windows Boot Manager (`{bootmgr}`) at priority position #1 in `{fwbootmgr}` displayorder.

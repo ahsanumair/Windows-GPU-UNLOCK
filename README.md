@@ -40,6 +40,9 @@ This prints hardware/driver information; it does not unlock, change settings or 
 
 For an integrated, end-to-end management experience within Windows, use the **Windows GPU UNLOCK Management Utility**:
 
+- **Windows Installer (Standalone Setup)**:
+  Build or run `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` (via `.\installer\build-installer.ps1`) to install the utility with Start Menu/Desktop shortcuts, native launcher (`GpuUnlockUtility.exe`), and optional `gpu-unlock` CLI on `PATH`. See [Installer Guide](installer/README.md).
+
 - **One-Click Batch Launcher**:
   ```bat
   .\tools\launch-utility.cmd
@@ -54,6 +57,25 @@ For an integrated, end-to-end management experience within Windows, use the **Wi
   # Or run in headless command-line mode (e.g. audit hardware)
   .\tools\launch-utility.ps1 -Cli -Action Audit
   ```
+
+#### App Screenshots
+
+| System & GPU Audit | Pre-Flight Safety & 1-Click Assets |
+| :---: | :---: |
+| ![System & GPU Audit](docs/images/utility-system-audit.png) | ![Pre-Flight Safety](docs/images/utility-preflight-safety.png) |
+
+| USB Unlock Deployer (Two-Step Headless Route) | Verification & Live Telemetry |
+| :---: | :---: |
+| ![USB Unlock Deployer](docs/images/utility-usb-deployer.png) | ![Verification & Live Telemetry](docs/images/utility-telemetry.png) |
+
+<details>
+<summary><strong>More screenshots (Offline Compatibility Checker & Emergency Recovery)</strong></summary>
+
+| Offline Compatibility Checker | Emergency Recovery |
+| :---: | :---: |
+| ![Offline Compatibility Checker](docs/images/utility-offline-checker.png) | ![Emergency Recovery](docs/images/utility-recovery.png) |
+
+</details>
 
 **Included Capabilities:**
 - **System & GPU Audit**: Inspects motherboard, BIOS version, CPU, and NVIDIA GPU PCI identifier topology.
