@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ #include "../sha256.h"
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ #include "../sha256.h"
 #include "../machine-profile.h"
 
 #include <stdio.h>

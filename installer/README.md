@@ -1,14 +1,14 @@
-# Windows GPU UNLOCK Utility — Windows Installer
+# Windows GPU Unlock Utility — Windows Installer
 
-This directory contains the Inno Setup 6 packaging pipeline for building a self-contained Windows Setup executable (`Windows-GPU-UNLOCK-Utility-Setup-<version>.exe`) for the **Windows GPU UNLOCK Management & Deployment Utility**.
+This directory contains the Inno Setup 6 packaging pipeline for building a self-contained Windows Setup executable (`Windows-GPU-Unlock-Utility-Setup-<version>.exe`) for the **Windows GPU Unlock Management & Deployment Utility**.
 
 ## What the Installer Includes
 
 - **Native GUI Launcher (`GpuUnlockUtility.exe`)**: Launches the WPF Management Utility without a flashing console window, requests Administrator elevation cleanly via UAC (with automatic fallback prompt to Standard User Mode if cancelled), and provides the application icon.
 - **CLI Command (`gpu-unlock`)**: Optional System `PATH` integration so you can run `gpu-unlock -Cli -Action Audit` (or `gpu-unlock` to open the GUI) from any terminal.
 - **Start Menu & Desktop Shortcuts**:
-  - *Windows GPU UNLOCK Utility* (Administrator mode)
-  - *Windows GPU UNLOCK Utility (User Mode)* (Read-only diagnostics without UAC)
+  - *Windows GPU Unlock Utility* (Administrator mode)
+  - *Windows GPU Unlock Utility (User Mode)* (Read-only diagnostics without UAC)
   - *Management Utility Guide* and *Uninstall* entries
 - **Selectable Components**:
   - **Core Utility & Pre-Compiled Bootloader** *(required)*: `tools/`, `release/`, `unlock/`, `research/`, `internal-boot/`, `docs/`, licenses, and root notices.
@@ -40,13 +40,13 @@ Or specify a custom version and output directory:
 ```
 
 Outputs:
-- `distributions\Windows-GPU-UNLOCK-Utility-Setup-<version>.exe`
-- `distributions\Windows-GPU-UNLOCK-Utility-Setup-<version>.sha256`
+- `distributions\Windows-GPU-Unlock-Utility-Setup-<version>.exe`
+- `distributions\Windows-GPU-Unlock-Utility-Setup-<version>.sha256`
 
 ## Silent Installation (Enterprise / Automated)
 
 The generated Inno Setup installer supports standard unattended switches:
 
 ```powershell
-.\Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe /VERYSILENT /NORESTART
+.\Windows-GPU-Unlock-Utility-Setup-0.3.2.exe /VERYSILENT /NORESTART
 ```

@@ -1,5 +1,5 @@
 {
-  "project": "Windows GPU UNLOCK",
+  "project": "Windows GPU Unlock",
   "upstream_commit": "a08254d269af30ace9e57237abd3d8e6c261e8f5",
   "profile": "entryLatchedSs1Full",
   "efi_sha256": "f5cbf7ae2884d2707ee888589f725b18bbc8b0f9672a511e3467ada02af6b0f5",

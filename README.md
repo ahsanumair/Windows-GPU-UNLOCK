@@ -1,4 +1,4 @@
-# Windows GPU UNLOCK
+# Windows GPU Unlock
 
 **English** | [한국어](README.ko.md)
 
@@ -39,10 +39,10 @@ This prints hardware/driver information; it does not unlock, change settings or 
 
 ### All-in-One GUI & CLI Management Utility
 
-For an integrated, end-to-end management experience within Windows, use the **Windows GPU UNLOCK Management Utility**:
+For an integrated, end-to-end management experience within Windows, use the **Windows GPU Unlock Management Utility**:
 
 - **Windows Installer (Standalone Setup)**:
-  Download `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` from the [Windows GPU UNLOCK v0.3.2 Release](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2) (or build locally via `.\installer\build-installer.ps1`) to install the utility with Start Menu/Desktop shortcuts, native launcher (`GpuUnlockUtility.exe`), and optional `gpu-unlock` CLI on `PATH`. See [Installer Guide](installer/README.md).
+  Download `Windows-GPU-Unlock-Utility-Setup-0.3.2.exe` from the [Windows GPU Unlock v0.3.2 Release](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2) (or build locally via `.\installer\build-installer.ps1`) to install the utility with Start Menu/Desktop shortcuts, native launcher (`GpuUnlockUtility.exe`), and optional `gpu-unlock` CLI on `PATH`. See [Installer Guide](installer/README.md).
 
 - **One-Click Batch Launcher**:
   ```bat
@@ -119,7 +119,7 @@ distinguishes maintainer tests from contributor reports. Results concern their
 recorded builds; later main-branch hardening has host/build checks, **not a new
 physical boot or recovery test**.
 
-The latest release is [**Windows GPU UNLOCK v0.3.2**](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2),
+The latest release is [**Windows GPU Unlock v0.3.2**](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2),
 which includes the Windows Setup Installer for the GUI/CLI Management Utility and
 the standalone collector archive. Custom internal/local bootloaders still need to
 be built locally with your own partition GUIDs; firmware assets and private,

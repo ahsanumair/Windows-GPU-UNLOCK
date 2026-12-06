@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds the Windows Installer (.exe) for the Windows GPU UNLOCK Utility.
+    Builds the Windows Installer (.exe) for the Windows GPU Unlock Utility.
 .DESCRIPTION
     1. Generates the multi-resolution application icon and Inno Setup wizard banners.
     2. Compiles the zero-dependency native Windows GUI launcher (GpuUnlockUtility.exe)
@@ -118,7 +118,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # --- Step 4: Generate SHA-256 checksum ---
-$setupName = "Windows-GPU-UNLOCK-Utility-Setup-$Version.exe"
+$setupName = "Windows-GPU-Unlock-Utility-Setup-$Version.exe"
 $setupPath = Join-Path $OutputDir $setupName
 if (-not (Test-Path -LiteralPath $setupPath)) {
     throw "Expected installer executable was not created at $setupPath"
@@ -126,7 +126,7 @@ if (-not (Test-Path -LiteralPath $setupPath)) {
 
 Write-Host "[4/4] Generating SHA-256 checksum..." -ForegroundColor Cyan
 $hash = (Get-FileHash -LiteralPath $setupPath -Algorithm SHA256).Hash.ToLowerInvariant()
-$shaFile = Join-Path $OutputDir "Windows-GPU-UNLOCK-Utility-Setup-$Version.sha256"
+$shaFile = Join-Path $OutputDir "Windows-GPU-Unlock-Utility-Setup-$Version.sha256"
 Set-Content -LiteralPath $shaFile -Value "$hash  $setupName" -Encoding ascii
 
 $sizeMB = [math]::Round((Get-Item -LiteralPath $setupPath).Length / 1MB, 2)

@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ /* SPDX-License-Identifier: GPL-2.0-only */
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ /* SPDX-License-Identifier: GPL-2.0-only */
 /* Real retained core + compatibility layer + UEFI port; only EFI services are fake. */
 #include "../port.h"
 #ifdef GU_ENTRY_LATCHED

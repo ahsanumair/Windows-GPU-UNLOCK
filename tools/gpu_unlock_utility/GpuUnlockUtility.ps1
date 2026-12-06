@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Windows GPU UNLOCK - Executive Control, Compatibility Checker & Deployment Utility
+    Windows GPU Unlock - Executive Control, Compatibility Checker & Deployment Utility
 .DESCRIPTION
     A comprehensive Windows utility for the Windows-GPU-UNLOCK project.
     Provides hardware compatibility auditing, safety pre-flight checks,
@@ -101,6 +101,47 @@ function Get-ClangToolchain {
         Available = (-not [string]::IsNullOrEmpty($clangPath))
         Clang     = $clangPath
         LldLink   = $lldLinkPath
+    }
+}
+
+function Get-PythonRuntime {
+    $candidates = @(
+        @{ Exe = 'python.exe'; Args = @('--version') },
+        @{ Exe = 'python3.exe'; Args = @('--version') },
+        @{ Exe = 'py.exe'; Args = @('-3', '--version') }
+    )
+
+    foreach ($cand in $candidates) {
+        $cmd = Get-Command $cand.Exe -ErrorAction SilentlyContinue
+        if ($cmd -and $cmd.Source) {
+            # Skip Microsoft Store App Execution Alias stubs that fail or print store prompts
+            if ($cmd.Source -like "*\WindowsApps\python*.exe") {
+                try {
+                    $verOut = & $cmd.Source @($cand.Args) 2>&1
+                    if ($LASTEXITCODE -ne 0 -or ($verOut -notmatch 'Python\s+3\.')) {
+                        continue
+                    }
+                }
+                catch { continue }
+            }
+            try {
+                $verOut = (& $cmd.Source @($cand.Args) 2>&1 | Out-String).Trim()
+                if ($LASTEXITCODE -eq 0 -and $verOut -match 'Python\s+(3\.\d+(\.\d+)?)') {
+                    return @{
+                        Available  = $true
+                        Executable = $cmd.Source
+                        Version    = $Matches[1]
+                    }
+                }
+            }
+            catch {}
+        }
+    }
+
+    return @{
+        Available  = $false
+        Executable = $null
+        Version    = $null
     }
 }
 
@@ -407,6 +448,19 @@ function Get-PreflightChecks {
         Detail = $tcDetail
     }
 
+    # 8. Python 3 Runtime
+    $pyRuntime = Get-PythonRuntime
+    $checks['PythonRuntime'] = @{
+        Status = if ($pyRuntime.Available) { 'PASS' } else { 'WARN' }
+        Title  = "Python 3 Runtime"
+        Detail = if ($pyRuntime.Available) {
+            "Python $($pyRuntime.Version) ready ($($pyRuntime.Executable)). Offline capture checker, asset downloader, and custom build scripts enabled."
+        }
+        else {
+            "Python 3 not found on PATH. Optional for core GUI, but required for Offline Compatibility Checker, 1-Click Asset Downloader, and custom builds."
+        }
+    }
+
     return $checks
 }
 
@@ -522,7 +576,7 @@ function Deploy-ToUsb([string]$Letter) {
 
         # Copy README & Documentation
         $readmeContent = @"
-# Windows GPU UNLOCK - Bootable USB (Fixed Profile)
+# Windows GPU Unlock - Bootable USB (Fixed Profile)
 
 ## Instructions:
 1. Ensure Secure Boot is DISABLED in your motherboard BIOS.
@@ -1037,7 +1091,7 @@ function Export-WindowsDiagnosticDump([string]$TargetDir) {
 
     # 5. Readme Summary
     $readme = @"
-# Windows GPU UNLOCK - Diagnostic Dump Report
+# Windows GPU Unlock - Diagnostic Dump Report
 Generated: $timestamp
 
 This diagnostic dump package contains complete system, GPU, display, and driver metadata
@@ -1165,7 +1219,7 @@ function Stage-DiagnosticProbeUsb {
     Copy-Item -LiteralPath $compiledProbe -Destination $targetBootFile
 
     $readmeContent = @"
-# Windows GPU UNLOCK - Diagnostic Probe Capture USB
+# Windows GPU Unlock - Diagnostic Probe Capture USB
 
 ## How to Collect Pre-Boot Diagnostic Captures:
 1. Ensure Secure Boot is DISABLED in your BIOS.
@@ -1380,7 +1434,7 @@ function Invoke-DownloadAssets {
 
 if ($Cli) {
     Write-Host "==========================================================" -ForegroundColor Cyan
-    Write-Host " Windows GPU UNLOCK - CLI Management Utility" -ForegroundColor White
+    Write-Host " Windows GPU Unlock - CLI Management Utility" -ForegroundColor White
     Write-Host " Repository: $Script:RepoRoot" -ForegroundColor DarkGray
     Write-Host "==========================================================" -ForegroundColor Cyan
 
@@ -1543,7 +1597,7 @@ Add-Type -AssemblyName System.Windows.Forms
 [xml]$xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Windows GPU UNLOCK - Control, Compatibility &amp; Deployment Utility"
+        Title="Windows GPU Unlock - Control, Compatibility &amp; Deployment Utility"
         Height="820" Width="1080"
         WindowStartupLocation="CenterScreen"
         Background="#181825"
@@ -1703,7 +1757,7 @@ Add-Type -AssemblyName System.Windows.Forms
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
                 <StackPanel Grid.Column="0">
-                    <TextBlock Text="Windows GPU UNLOCK" FontSize="20" FontWeight="Bold" Foreground="#89B4FA"/>
+                    <TextBlock Text="Windows GPU Unlock" FontSize="20" FontWeight="Bold" Foreground="#89B4FA"/>
                     <TextBlock Text="Offline compatibility checker, safety pre-flight validator, and EFI deployment manager" FontSize="12" Foreground="#A6ADC8" Margin="0,3,0,0"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -1869,6 +1923,23 @@ Add-Type -AssemblyName System.Windows.Forms
                                     <TextBlock Name="TxtDetailLlvm" Text="Checking..." FontSize="12" Foreground="#A6ADC8" TextWrapping="Wrap"/>
                                 </StackPanel>
                                 <Button Name="BtnInstallLlvm" Grid.Column="2" Content="Install LLVM (winget)" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" VerticalAlignment="Center" Padding="12,6" Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Item 7: Python 3 Runtime -->
+                        <Border Background="#252538" CornerRadius="6" Padding="14" Margin="0,0,0,10" BorderBrush="#313244" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Name="IconPython" Grid.Column="0" Text="[OK]" FontSize="16" FontWeight="Bold" Foreground="#A6E3A1" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <TextBlock Text="Python 3 Runtime (Offline Checker &amp; Asset Scripts)" FontWeight="Bold" FontSize="13" Foreground="#CDD6F4"/>
+                                    <TextBlock Name="TxtDetailPython" Text="Checking..." FontSize="12" Foreground="#A6ADC8" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Button Name="BtnInstallPython" Grid.Column="2" Content="Install Python 3 (winget)" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" VerticalAlignment="Center" Padding="12,6" Visibility="Collapsed"/>
                             </Grid>
                         </Border>
                     </StackPanel>
@@ -2324,6 +2395,9 @@ $btnAssetsGuide = $window.FindName('BtnAssetsGuide')
 $iconLlvm = $window.FindName('IconLlvm')
 $txtDetailLlvm = $window.FindName('TxtDetailLlvm')
 $btnInstallLlvm = $window.FindName('BtnInstallLlvm')
+$iconPython = $window.FindName('IconPython')
+$txtDetailPython = $window.FindName('TxtDetailPython')
+$btnInstallPython = $window.FindName('BtnInstallPython')
 
 # Tab 3
 $comboUsbDrives = $window.FindName('ComboUsbDrives')
@@ -2528,6 +2602,20 @@ function Refresh-PreflightData {
             $iconLlvm.Text = "[!]"; $iconLlvm.Foreground = [System.Windows.Media.Brushes]::Gold
             $txtDetailLlvm.Text = "LLVM Clang / LLD not found. Required to build custom unlock bootloader for non-reference systems."
             $btnInstallLlvm.Visibility = [System.Windows.Visibility]::Visible
+        }
+    }
+
+    # Python 3 Runtime
+    if ($iconPython) {
+        $py = $checks['PythonRuntime']
+        $txtDetailPython.Text = $py.Detail
+        if ($py.Status -eq 'PASS') {
+            $iconPython.Text = "[OK]"; $iconPython.Foreground = [System.Windows.Media.Brushes]::LightGreen
+            $btnInstallPython.Visibility = [System.Windows.Visibility]::Collapsed
+        }
+        else {
+            $iconPython.Text = "[!]"; $iconPython.Foreground = [System.Windows.Media.Brushes]::Gold
+            $btnInstallPython.Visibility = [System.Windows.Visibility]::Visible
         }
     }
 }
@@ -2935,6 +3023,39 @@ $btnInstallLlvm.Add_Click({
             finally {
                 $btnInstallLlvm.IsEnabled = $true
                 $btnInstallLlvm.Content = "Install LLVM (winget)"
+                $window.Cursor = [System.Windows.Input.Cursors]::Arrow
+            }
+        }
+    })
+
+$btnInstallPython.Add_Click({
+        $confirm = [System.Windows.MessageBox]::Show("Install Python 3.12 automatically via Windows Package Manager (winget)?`n`nCommand: winget install --id Python.Python.3.12 --exact", "Install Python 3", [System.Windows.MessageBoxButton]::YesNo, [System.Windows.MessageBoxImage]::Question)
+        if ($confirm -eq [System.Windows.MessageBoxResult]::Yes) {
+            $btnInstallPython.IsEnabled = $false
+            $btnInstallPython.Content = "Installing..."
+            Write-GuiLog "Starting automated Python 3 installation via winget..."
+            $window.Cursor = [System.Windows.Input.Cursors]::Wait
+            [System.Windows.Forms.Application]::DoEvents()
+            try {
+                $out = & winget install --id Python.Python.3.12 --exact --accept-source-agreements --accept-package-agreements 2>&1
+                foreach ($line in $out) {
+                    Write-GuiLog $line
+                }
+                # Refresh PATH from registry so newly installed Python is detected immediately
+                $machinePath = [System.Environment]::GetEnvironmentVariable("Path", "Machine")
+                $userPath = [System.Environment]::GetEnvironmentVariable("Path", "User")
+                $env:Path = "$machinePath;$userPath"
+                Refresh-PreflightData
+                Write-GuiLog "Python 3 installation completed. Safety pre-flight status refreshed."
+                [System.Windows.MessageBox]::Show("Python 3 installation process finished! Pre-flight checks refreshed.", "Python Installation", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
+            }
+            catch {
+                Write-GuiLog "Python installation error: $($_.Exception.Message)"
+                [System.Windows.MessageBox]::Show("Python installation failed: $($_.Exception.Message)`n`nYou can manually install Python 3 from terminal by running:`nwinget install Python.Python.3.12", "Installation Error", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Error) | Out-Null
+            }
+            finally {
+                $btnInstallPython.IsEnabled = $true
+                $btnInstallPython.Content = "Install Python 3 (winget)"
                 $window.Cursor = [System.Windows.Input.Cursors]::Arrow
             }
         }

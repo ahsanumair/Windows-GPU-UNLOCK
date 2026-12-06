@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ /* The actual app, core, compatibility and port run together; firmware services are fake. */
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ /* The actual app, core, compatibility and port run together; firmware services are fake. */
 #define main transaction_fixture_main
 #define GuLog FixtureLog
 #define GuLogText FixtureLogText

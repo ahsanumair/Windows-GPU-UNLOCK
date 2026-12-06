@@ -1,6 +1,6 @@
-# Windows GPU UNLOCK - Management & Deployment Utility
+# Windows GPU Unlock - Management & Deployment Utility
 
-The **Windows GPU UNLOCK Management & Deployment Utility** (`gpuunlockutility.ps1`) is a unified, executive GUI and command-line application for the [Windows-GPU-UNLOCK](https://github.com/ahsanumair/Windows-GPU-UNLOCK) project. 
+The **Windows GPU Unlock Management & Deployment Utility** (`gpuunlockutility.ps1`) is a unified, executive GUI and command-line application for the [Windows-GPU-UNLOCK](https://github.com/ahsanumair/Windows-GPU-UNLOCK) project. 
 
 It provides an end-to-end management toolkit for hardware auditing, safety pre-flight verification, offline EFI compatibility analysis, headless USB staging, BCD boot configuration, live GPU telemetry, and instant 1-click emergency recovery.
 
@@ -42,7 +42,7 @@ The utility orchestrates all components of the GPU unlock deployment lifecycle s
 
 ```
 +-----------------------------------------------------------------------------------+
-|                        Windows GPU UNLOCK Utility GUI / CLI                       |
+|                        Windows GPU Unlock Utility GUI / CLI                       |
 +-----------------------------------------------------------------------------------+
        |                       |                      |                     |
        v                       v                      v                     v
@@ -154,7 +154,7 @@ The modern dark-themed WPF interface is structured into seven distinct tabs alon
 
 ```
 +------------------------------------------------------------------------------------+
-|  Windows GPU UNLOCK - Management & Deployment Utility             [ADMIN] [Refresh]|
+|  Windows GPU Unlock - Management & Deployment Utility             [ADMIN] [Refresh]|
 +------------------------------------------------------------------------------------+
 | [System Audit] [Safety] [USB Deploy] [ESP Setup] [Checker] [Telemetry] [Recovery]  |
 +------------------------------------------------------------------------------------+

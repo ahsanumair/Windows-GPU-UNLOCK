@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ #include "app_io.h"
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ #include "app_io.h"
 #include "compat/compat.h"
 #include "format.h"
 #include "sha256.h"

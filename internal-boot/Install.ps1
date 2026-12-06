@@ -31,7 +31,7 @@ if($RestoreWindowsFirst){
  Invoke-RecoveryActions -Actions @(
   {SetOrder (@('{bootmgr}')+@($current | Where-Object {$_ -ne '{bootmgr}'}))},
   {if($s.HiberbootBefore){SetHiber $s.HiberbootBefore}},
-  {try{[void](Bcd @('/set',$s.EntryId,'path','\EFI\WindowsGPUUnlock\MANUAL.EFI'));[void](Bcd @('/set',$s.EntryId,'description','Windows GPU UNLOCK Manual'))}catch{Write-Warning 'Windows-first recovery is independent; manual entry was not restored'}}
+  {try{[void](Bcd @('/set',$s.EntryId,'path','\EFI\WindowsGPUUnlock\MANUAL.EFI'));[void](Bcd @('/set',$s.EntryId,'description','Windows GPU Unlock Manual'))}catch{Write-Warning 'Windows-first recovery is independent; manual entry was not restored'}}
  )
  if((Order (Bcd @('/enum','{fwbootmgr}')))[0] -ne '{bootmgr}'){throw 'Windows-first verification failed'}
  Write-Output 'Windows first restored. No files deleted and no reboot.';return
@@ -89,11 +89,11 @@ if($RegisterManual){
  if((Bcd @('/enum','{fwbootmgr}')) -cne $fw -or (Bcd @('/enum','{bootmgr}')) -cne $manager){throw 'Boot state changed before registration'}
  Invoke-AutomaticTransition -Steps @(
   {
-   try{[void](Bcd @('/copy','{bootmgr}','/d','Windows GPU UNLOCK Manual'))}
+   try{[void](Bcd @('/copy','{bootmgr}','/d','Windows GPU Unlock Manual'))}
    finally{
     $afterIds=Ids (Bcd @('/enum','all'));$entries=@{}
     foreach($candidate in $afterIds){if($beforeIds -notcontains $candidate){$entries[$candidate]=Bcd @('/enum',$candidate)}}
-    $reg.Id=Resolve-NewBootCopy -BeforeIds $beforeIds -AfterEntries $entries -Source $manager -Name 'Windows GPU UNLOCK Manual'
+    $reg.Id=Resolve-NewBootCopy -BeforeIds $beforeIds -AfterEntries $entries -Source $manager -Name 'Windows GPU Unlock Manual'
    }
    $s.EntryId=$reg.Id;SaveState $s
   },
@@ -102,7 +102,7 @@ if($RegisterManual){
   {SetOrder (@($order)+@($reg.Id))}
  ) -Verify {
   $after=Bcd @('/enum','{fwbootmgr}')
-  CheckEntry (Bcd @('/enum',$reg.Id)) 'Windows GPU UNLOCK Manual' '\EFI\WindowsGPUUnlock\MANUAL.EFI'
+  CheckEntry (Bcd @('/enum',$reg.Id)) 'Windows GPU Unlock Manual' '\EFI\WindowsGPUUnlock\MANUAL.EFI'
   if(((Order $after) -join ',') -cne ((@($order)+@($reg.Id)) -join ',') -or $after -match '(?mi)^bootsequence\s+' -or (Bcd @('/enum','{bootmgr}')) -cne $manager){throw 'Manual registration verification failed'}
   CheckStaged;$s.Mode='manual';SaveState $s
  } -Rollback {
@@ -125,16 +125,16 @@ $now=ReadHiber;if($now.Exists -ne $s.HiberbootBefore.Exists -or $now.Value -ne $
 $newOrder=@($id)+@($order | Where-Object {$_ -ne $id})
 Invoke-AutomaticTransition -Steps @(
  {[void](Bcd @('/set',$id,'path','\EFI\WindowsGPUUnlock\AUTO.EFI'))},
- {[void](Bcd @('/set',$id,'description','Windows GPU UNLOCK Auto'))},
+ {[void](Bcd @('/set',$id,'description','Windows GPU Unlock Auto'))},
  {[void](New-ItemProperty -LiteralPath $power -Name HiberbootEnabled -PropertyType DWord -Value 0 -Force)},
  {SetOrder $newOrder}
 ) -Verify {
  $after=Bcd @('/enum','{fwbootmgr}')
  if(((Order $after) -join ',') -cne ($newOrder -join ',') -or $after -match '(?mi)^bootsequence\s+' -or (Bcd @('/enum','{bootmgr}')) -cne $manager -or (ReadHiber).Value -ne 0){throw 'Automatic promotion verification failed'}
- CheckEntry (Bcd @('/enum',$id)) 'Windows GPU UNLOCK Auto' '\EFI\WindowsGPUUnlock\AUTO.EFI'
+ CheckEntry (Bcd @('/enum',$id)) 'Windows GPU Unlock Auto' '\EFI\WindowsGPUUnlock\AUTO.EFI'
  CheckStaged;$s.Mode='automatic';SaveState $s
 } -Rollback {
- Invoke-RecoveryActions -Actions @({SetOrder $order},{[void](Bcd @('/set',$id,'path','\EFI\WindowsGPUUnlock\MANUAL.EFI'))},{[void](Bcd @('/set',$id,'description','Windows GPU UNLOCK Manual'))},{SetHiber $s.HiberbootBefore})
+ Invoke-RecoveryActions -Actions @({SetOrder $order},{[void](Bcd @('/set',$id,'path','\EFI\WindowsGPUUnlock\MANUAL.EFI'))},{[void](Bcd @('/set',$id,'description','Windows GPU Unlock Manual'))},{SetHiber $s.HiberbootBefore})
  if((Bcd @('/enum','{fwbootmgr}')) -cne $fw -or (Bcd @('/enum',$id)) -cne $entry -or (Bcd @('/enum','{bootmgr}')) -cne $manager){throw ('Automatic recovery incomplete; inspect backup: '+$backup)}
 }
 Write-Output 'Automatic unlock first, Windows second. Fast Startup disabled. No reboot; first automatic firmware test still required.'

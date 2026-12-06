@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Convenience launcher for the Windows GPU UNLOCK Utility.
+    Convenience launcher for the Windows GPU Unlock Utility.
 #>
 [CmdletBinding()]
 param(

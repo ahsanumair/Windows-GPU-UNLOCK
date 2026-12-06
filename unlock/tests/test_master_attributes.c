@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ /* SPDX-License-Identifier: GPL-2.0-only */
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ /* SPDX-License-Identifier: GPL-2.0-only */
 /* Hardware Command and firmware attribute cache are deliberately independent. */
 #define main transaction_fixture_main
 #define GuLog FixtureLog

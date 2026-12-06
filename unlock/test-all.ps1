@@ -1,4 +1,4 @@
-# Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md.
+# Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md.
 param(
  [switch]$WithLocalFixtures,
  [string]$Capture='G:/RTX3090-PROBE/RUN00/REPORT.TXT',

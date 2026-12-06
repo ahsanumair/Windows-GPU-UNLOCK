@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ // Reproducible ordinary Windows CUDA workload. No unlock, reset, or driver changes.
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ // Reproducible ordinary Windows CUDA workload. No unlock, reset, or driver changes.
 #include <cuda_runtime.h>
 #include <cuda_fp16.h>
 #include <cuda_bf16.h>

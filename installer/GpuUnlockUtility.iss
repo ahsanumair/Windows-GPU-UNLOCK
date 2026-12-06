@@ -1,16 +1,16 @@
 ; =============================================================================
-; Windows GPU UNLOCK - Management & Deployment Utility
+; Windows GPU Unlock - Management & Deployment Utility
 ; Inno Setup 6 Installer Script
 ; =============================================================================
 
 #ifndef AppName
-  #define AppName "Windows GPU UNLOCK Utility"
+  #define AppName "Windows GPU Unlock Utility"
 #endif
 #ifndef AppVersion
   #define AppVersion "0.3.2"
 #endif
 #ifndef AppPublisher
-  #define AppPublisher "Windows GPU UNLOCK Contributors"
+  #define AppPublisher "Windows GPU Unlock Contributors"
 #endif
 #ifndef AppURL
   #define AppURL "https://github.com/ahsanumair/Windows-GPU-UNLOCK"
@@ -36,12 +36,12 @@ AppPublisher={#AppPublisher}
 AppPublisherURL={#AppURL}
 AppSupportURL={#AppURL}/issues
 AppUpdatesURL={#AppURL}/releases
-DefaultDirName={autopf}\Windows GPU UNLOCK
-DefaultGroupName=Windows GPU UNLOCK
+DefaultDirName={autopf}\Windows GPU Unlock
+DefaultGroupName=Windows GPU Unlock
 AllowNoIcons=yes
 LicenseFile={#RepoRoot}\LICENSE
 OutputDir={#OutputDirPath}
-OutputBaseFilename=Windows-GPU-UNLOCK-Utility-Setup-{#AppVersion}
+OutputBaseFilename=Windows-GPU-Unlock-Utility-Setup-{#AppVersion}
 SetupIconFile=assets\gpu-unlock.ico
 UninstallDisplayIcon={app}\GpuUnlockUtility.exe
 UninstallDisplayName={#AppName}
@@ -128,12 +128,12 @@ Source: "{#RepoRoot}\deps\*"; DestDir: "{app}\deps"; Components: builddeps; Excl
 Source: "{#RepoRoot}\benchmark\*"; DestDir: "{app}\benchmark"; Components: benchmark; Excludes: "{#CommonExcludes}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU UNLOCK Management & Deployment Utility (Administrator)"
-Name: "{group}\{#AppName} (User Mode)"; Filename: "{app}\GpuUnlockUtility.exe"; Parameters: "--user"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU UNLOCK Utility in Read-Only User Mode"
+Name: "{group}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU Unlock Management & Deployment Utility (Administrator)"
+Name: "{group}\{#AppName} (User Mode)"; Filename: "{app}\GpuUnlockUtility.exe"; Parameters: "--user"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU Unlock Utility in Read-Only User Mode"
 Name: "{group}\Management Utility Guide"; Filename: "{app}\tools\gpu_unlock_utility\README.md"; WorkingDir: "{app}"
 Name: "{group}\Open Installation Folder"; Filename: "{app}"
 Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Tasks: desktopicon; Comment: "Launch Windows GPU UNLOCK Management & Deployment Utility"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Tasks: desktopicon; Comment: "Launch Windows GPU Unlock Management & Deployment Utility"
 
 [Run]
 Filename: "{app}\GpuUnlockUtility.exe"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent unchecked

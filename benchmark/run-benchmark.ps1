@@ -1,4 +1,4 @@
-# Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md.
+# Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md.
 param([switch]$PreflightOnly,[ValidateSet('3090','3090ti','3070ti')][string]$Card='3090')
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot

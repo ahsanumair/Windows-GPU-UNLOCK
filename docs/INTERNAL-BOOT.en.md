@@ -74,7 +74,7 @@ names, sizes and SHA256. Existing different files are refused instead of overwri
 
 Windows stays first. BCD backups are under
 `%ProgramData%\WindowsGPUUnlock\Backups\<timestamp>`. Keep `install/state.json`.
-Save work, fully power off, start and use **ASUS F8 → Windows GPU UNLOCK Manual**.
+Save work, fully power off, start and use **ASUS F8 → Windows GPU Unlock Manual**.
 Wait through the first five seconds; press **U once only when the unlock app opens**.
 It should enter Windows directly. Verify FP16/BF16 using the [same benchmark](BENCHMARK.en.md).
 Any failure: photograph the whole screen, fully power off, then choose Windows Boot

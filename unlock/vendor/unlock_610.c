@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ // SPDX-License-Identifier: GPL-2.0-only
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ // SPDX-License-Identifier: GPL-2.0-only
 /* Modified 2026-10-19 for UEFI: target selection, checked IO, execution/quiescence hooks, diagnostics and explicit entry-latched SS1 preservation. See THIRD_PARTY_NOTICES.md.
  * Pre-driver V67 unlock, run before the stock driver binds: FWSEC-FRTS from
  * the board ROM, Booter with the V67 signature, the SS0/SS1 selector writes, then

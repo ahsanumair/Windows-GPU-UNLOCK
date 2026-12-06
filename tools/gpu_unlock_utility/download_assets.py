@@ -1,4 +1,4 @@
-"""Automated firmware asset downloader and extractor for Windows GPU UNLOCK.
+"""Automated firmware asset downloader and extractor for Windows GPU Unlock.
 
 Downloads the official pinned NVIDIA open kernel module source and nvidia-utils package,
 synthesizes and extracts the 5 required GA102 firmware assets, and places them into assets/.
@@ -299,7 +299,7 @@ def acquire_all_assets(target_dir: Path, cache_dir: Path = None, keep_cache: boo
             owned_downloads.append(path)
 
     print("==========================================================")
-    print(" Windows GPU UNLOCK - Automated Asset Acquisition")
+    print(" Windows GPU Unlock - Automated Asset Acquisition")
     print(f" Target Directory: {target_dir}")
     print(f" Cache Directory:  {cache_dir}")
     print("==========================================================")

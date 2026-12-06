@@ -1,4 +1,4 @@
-# Windows GPU UNLOCK v0.2.0 — internal handoff / experimental automatic boot
+# Windows GPU Unlock v0.2.0 — internal handoff / experimental automatic boot
 
 **[한국어 설치·원복 안내](docs/INTERNAL-BOOT.ko.md) | [English walkthrough](docs/INTERNAL-BOOT.en.md)**
 

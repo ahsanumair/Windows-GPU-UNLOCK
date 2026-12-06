@@ -6,9 +6,9 @@ using System.Reflection;
 using System.Security.Principal;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Windows GPU UNLOCK Utility")]
-[assembly: AssemblyDescription("Native launcher for the Windows GPU UNLOCK Management & Deployment Utility")]
-[assembly: AssemblyProduct("Windows GPU UNLOCK Utility")]
+[assembly: AssemblyTitle("Windows GPU Unlock Utility")]
+[assembly: AssemblyDescription("Native launcher for the Windows GPU Unlock Management & Deployment Utility")]
+[assembly: AssemblyProduct("Windows GPU Unlock Utility")]
 [assembly: AssemblyVersion("0.3.2.0")]
 [assembly: AssemblyFileVersion("0.3.2.0")]
 
@@ -41,8 +41,8 @@ namespace GpuUnlockLauncher
             if (!File.Exists(scriptPath))
             {
                 MessageBox.Show(
-                    "Could not find GpuUnlockUtility.ps1 at:\n" + scriptPath + "\n\nPlease reinstall Windows GPU UNLOCK Utility.",
-                    "Windows GPU UNLOCK Utility",
+                    "Could not find GpuUnlockUtility.ps1 at:\n" + scriptPath + "\n\nPlease reinstall Windows GPU Unlock Utility.",
+                    "Windows GPU Unlock Utility",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return 1;
@@ -69,7 +69,7 @@ namespace GpuUnlockLauncher
                     {
                         DialogResult choice = MessageBox.Show(
                             "Administrator elevation was cancelled.\n\nWould you like to launch in Standard User Mode (read-only diagnostics)?",
-                            "Windows GPU UNLOCK Utility",
+                            "Windows GPU Unlock Utility",
                             MessageBoxButtons.YesNo,
                             MessageBoxIcon.Question);
 
@@ -82,7 +82,7 @@ namespace GpuUnlockLauncher
                     {
                         MessageBox.Show(
                             "Failed to request Administrator privileges:\n" + ex.Message,
-                            "Windows GPU UNLOCK Utility",
+                            "Windows GPU Unlock Utility",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Error);
                         return 1;
@@ -92,7 +92,7 @@ namespace GpuUnlockLauncher
                 {
                     MessageBox.Show(
                         "Failed to request Administrator privileges:\n" + ex.Message,
-                        "Windows GPU UNLOCK Utility",
+                        "Windows GPU Unlock Utility",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return 1;
@@ -150,7 +150,7 @@ namespace GpuUnlockLauncher
                 {
                     MessageBox.Show(
                         "Failed to start Windows PowerShell.",
-                        "Windows GPU UNLOCK Utility",
+                        "Windows GPU Unlock Utility",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return 1;
@@ -160,8 +160,8 @@ namespace GpuUnlockLauncher
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Unable to launch Windows GPU UNLOCK Utility:\n" + ex.Message,
-                    "Windows GPU UNLOCK Utility",
+                    "Unable to launch Windows GPU Unlock Utility:\n" + ex.Message,
+                    "Windows GPU Unlock Utility",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
                 return 1;

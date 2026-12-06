@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Windows GPU UNLOCK - Utility Launcher
+title Windows GPU Unlock - Utility Launcher
 
 :: Check for administrative rights
 net session >nul 2>&1
@@ -12,7 +12,7 @@ if %errorLevel% == 0 (
 
 :PromptElevation
 echo ============================================================
-echo   Windows GPU UNLOCK - Launcher
+echo   Windows GPU Unlock - Launcher
 echo ============================================================
 echo.
 echo Standard User permissions detected.

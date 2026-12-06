@@ -1,4 +1,4 @@
-# Windows GPU UNLOCK
+# Windows GPU Unlock
 
 [English](README.md) | **한국어**
 
@@ -38,10 +38,10 @@ python -I .\tools\collect_compatibility.py
 
 ### 올인원 GUI 및 CLI 관리 유틸리티
 
-Windows 환경에서 통합된 엔드투엔드 관리를 원한다면 **Windows GPU UNLOCK 관리 유틸리티**를 사용하세요:
+Windows 환경에서 통합된 엔드투엔드 관리를 원한다면 **Windows GPU Unlock 관리 유틸리티**를 사용하세요:
 
 - **Windows 설치 프로그램(독립형 셋업)**:
-  [Windows GPU UNLOCK v0.3.2 릴리스](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)에서 `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe`를 다운로드하거나(또는 `.\installer\build-installer.ps1`로 로컬 빌드) 설치하면 시작 메뉴/바탕 화면 바로 가기, 네이티브 런처(`GpuUnlockUtility.exe`), 선택적 `PATH` 등록용 `gpu-unlock` CLI와 함께 유틸리티를 사용할 수 있습니다. [설치 프로그램 안내](installer/README.md)를 참고하세요.
+  [Windows GPU Unlock v0.3.2 릴리스](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)에서 `Windows-GPU-Unlock-Utility-Setup-0.3.2.exe`를 다운로드하거나(또는 `.\installer\build-installer.ps1`로 로컬 빌드) 설치하면 시작 메뉴/바탕 화면 바로 가기, 네이티브 런처(`GpuUnlockUtility.exe`), 선택적 `PATH` 등록용 `gpu-unlock` CLI와 함께 유틸리티를 사용할 수 있습니다. [설치 프로그램 안내](installer/README.md)를 참고하세요.
 
 - **원클릭 배치 런처**:
   ```bat
@@ -116,7 +116,7 @@ PR에 남겨주세요. [커뮤니티 룰 — English](docs/DISCORD-RULES.en.md)�
 정리했습니다. 실기기 결과는 보고 당시의 빌드에 해당합니다. 이후 main의 보강은
 host·빌드 검증을 거쳤으며, **새 실기기 부팅·복구 시험을 한 것은 아닙니다.**
 
-최신 릴리스는 [**Windows GPU UNLOCK v0.3.2**](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)이며,
+최신 릴리스는 [**Windows GPU Unlock v0.3.2**](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)이며,
 GUI/CLI 관리 유틸리티용 Windows 설치 프로그램과 독립형 수집기 아카이브를 포함합니다.
 사용자 지정 내부/로컬 부트로더는 여전히 자신의 파티션 GUID로 로컬 빌드해야 하며,
 펌웨어 에셋과 개인 파티션 설정이 들어간 EFI 바이너리는 함께 배포하지 않습니다.

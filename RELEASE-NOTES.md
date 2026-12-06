@@ -1,4 +1,4 @@
-# Windows GPU UNLOCK — RTX 3090 Windows case study
+# Windows GPU Unlock — RTX 3090 Windows case study
 
 이 문서는 **v0.1.0 USB 수동 릴리스 이력**입니다. 새 내부 부팅 소스·실험용 자동판은
 [v0.2.0 안내](RELEASE-v0.2.0.md)와 [단계별 가이드](docs/INTERNAL-BOOT.ko.md)를 참고하세요.

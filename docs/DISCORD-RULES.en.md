@@ -1,4 +1,4 @@
-# Windows GPU UNLOCK — Community Rules
+# Windows GPU Unlock — Community Rules
 
 Welcome! This server is a space to meet contributors, exchange ideas, share small findings, and explore development and research together.
 

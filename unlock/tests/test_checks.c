@@ -1,4 +1,4 @@
-/* Modified 2026-10-19/20 for Windows GPU UNLOCK; changes documented in CHANGES.md. */ #include "../checks.h"
+/* Modified 2026-10-19/20 for Windows GPU Unlock; changes documented in CHANGES.md. */ #include "../checks.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

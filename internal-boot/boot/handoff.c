@@ -1,4 +1,4 @@
-/* Windows GPU UNLOCK internal boot experiment, 2026-10-20. GPL-2.0-only.
+/* Windows GPU Unlock internal boot experiment, 2026-10-20. GPL-2.0-only.
  * Local exact-partition configuration; no ResetSystem. Full-test mode delegates
  * guarded driver release and PCI decode restoration to full-release.c. */
 #include <Uefi.h>
@@ -258,7 +258,7 @@ static EFI_STATUS Select(VOID *Context,BOOLEAN *Skip) {
   (void)Context;*Skip=FALSE;
   if(!Table->ConIn)return EFI_UNSUPPORTED;
   EFI_STATUS s=Table->ConIn->Reset(Table->ConIn,FALSE);if(s!=EFI_SUCCESS)return s;
-  Say(L"Windows GPU UNLOCK: press Esc within 5 seconds for Windows only.\r\nOtherwise the unlock application opens and still requires U once.\r\n");
+  Say(L"Windows GPU Unlock: press Esc within 5 seconds for Windows only.\r\nOtherwise the unlock application opens and still requires U once.\r\n");
   for(UINTN i=0;i<50;i++) {
     EFI_INPUT_KEY key;s=Table->ConIn->ReadKeyStroke(Table->ConIn,&key);
     if(s==EFI_SUCCESS && (key.ScanCode==0x17 || key.UnicodeChar==27)){*Skip=TRUE;return EFI_SUCCESS;}
@@ -289,7 +289,7 @@ static EFI_STATUS FullChoice(VOID *Context,BOOLEAN *Skip) {
 #ifdef GU_AMD_RETAINED_MULTI_DISPLAY
   Say(L"AMD DISPLAY RETAINED / RTX 1-2 DISPLAYS: automatic guarded unlock.\r\nEsc within 5 seconds boots Windows only. Keep AMD display/keyboard connected.\r\n");
 #else
-  Say(L"Windows GPU UNLOCK AUTO: Esc within 5 seconds boots Windows only.\r\nOtherwise one guarded unlock, then Windows. No U required.\r\nKeep AMD display/keyboard connected. Firmware mouse/cursor may pause.\r\n");
+  Say(L"Windows GPU Unlock AUTO: Esc within 5 seconds boots Windows only.\r\nOtherwise one guarded unlock, then Windows. No U required.\r\nKeep AMD display/keyboard connected. Firmware mouse/cursor may pause.\r\n");
 #endif
 #else
   Say(L"GPU UNLOCK TEST: driver release + original IO/MEM restore.\r\nFirmware mouse/cursor may pause. AMD display/keyboard must remain connected.\r\nEsc within 5 seconds skips all changes. Otherwise press U later in the original unlock app.\r\n");

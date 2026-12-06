@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Firmware Asset Verifier, Downloader and Importer for Windows GPU UNLOCK
+    Firmware Asset Verifier, Downloader and Importer for Windows GPU Unlock
 .DESCRIPTION
     Checks the local 'assets/' folder against unlock/assets.json SHA-256 specifications.
     Can also scan an external folder to import matching files, or automatically download
@@ -31,7 +31,7 @@ if (-not (Test-Path -LiteralPath $assetsDir)) {
 }
 
 Write-Host "`n========================================================" -ForegroundColor Cyan
-Write-Host " Windows GPU UNLOCK - Firmware Asset Verifier" -ForegroundColor White
+Write-Host " Windows GPU Unlock - Firmware Asset Verifier" -ForegroundColor White
 Write-Host " Target Directory: $assetsDir" -ForegroundColor DarkGray
 Write-Host "========================================================`n" -ForegroundColor Cyan
 

@@ -1,4 +1,4 @@
-/* Windows GPU UNLOCK internal boot experiment, 2026-10-20. GPL-2.0-only. */
+/* Windows GPU Unlock internal boot experiment, 2026-10-20. GPL-2.0-only. */
 #pragma once
 #include <Uefi.h>
 #include <Protocol/DevicePath.h>

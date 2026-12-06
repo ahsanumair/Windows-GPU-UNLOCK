@@ -24,10 +24,10 @@ if(!$caught -or $test.Calls -ne 2){throw 'Recovery must attempt all independent 
 Write-Output 'PASS automatic transition: four partial mutation failures + verification failure recover; success path; recovery continues after independent failure. No registry/BCD calls.'
 $source="Windows Boot Manager`r`n--------------------`r`nidentifier              {bootmgr}`r`ndevice                  partition=C:`r`npath                    \EFI\Microsoft\Boot\bootmgfw.efi`r`ndescription             Windows Boot Manager`r`n"
 $new='{11111111-2222-3333-4444-555555555555}'
-$copy=$source.Replace('{bootmgr}',$new).Replace('description             Windows Boot Manager','description             Windows GPU UNLOCK Manual')
-if((Resolve-NewBootCopy -BeforeIds @() -AfterEntries @{$new=$copy} -Source $source -Name 'Windows GPU UNLOCK Manual') -ne $new){throw 'Boot copy attribution failed'}
-foreach($entries in @(@{},@{$new=$copy;'{aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee}'=$copy},@{$new=$copy.Replace('partition=C:','partition=D:')},@{$new=$copy.Replace('description             Windows GPU UNLOCK Manual','description             Other')})){
- $caught=$false;try{[void](Resolve-NewBootCopy -BeforeIds @() -AfterEntries $entries -Source $source -Name 'Windows GPU UNLOCK Manual')}catch{$caught=$true}
+$copy=$source.Replace('{bootmgr}',$new).Replace('description             Windows Boot Manager','description             Windows GPU Unlock Manual')
+if((Resolve-NewBootCopy -BeforeIds @() -AfterEntries @{$new=$copy} -Source $source -Name 'Windows GPU Unlock Manual') -ne $new){throw 'Boot copy attribution failed'}
+foreach($entries in @(@{},@{$new=$copy;'{aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee}'=$copy},@{$new=$copy.Replace('partition=C:','partition=D:')},@{$new=$copy.Replace('description             Windows GPU Unlock Manual','description             Other')})){
+ $caught=$false;try{[void](Resolve-NewBootCopy -BeforeIds @() -AfterEntries $entries -Source $source -Name 'Windows GPU Unlock Manual')}catch{$caught=$true}
  if(!$caught){throw 'Ambiguous or changed copy was attributed for deletion'}
 }
 Write-Output 'PASS boot-copy attribution: exact clone accepted; none, multiple, different device and wrong label refused. No firmware access.'

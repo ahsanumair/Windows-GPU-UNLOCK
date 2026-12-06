@@ -137,7 +137,7 @@ BCD 백업 위치는 `%ProgramData%\WindowsGPUUnlock\Backups\<timestamp>`입니�
 ## 6. 먼저 수동으로 성공 확인
 
 1. 모든 작업을 저장하고 Windows를 완전히 종료한 뒤 전원을 켭니다.
-2. ASUS F8에서 **Windows GPU UNLOCK Manual**을 선택합니다.
+2. ASUS F8에서 **Windows GPU Unlock Manual**을 선택합니다.
 3. 처음 5초는 기다립니다. 이때 Esc를 누르면 하드웨어 변경 없이 Windows만 부팅합니다.
 4. 준비 검사가 끝나고 **원본 언락 앱이 나온 뒤 U를 한 번** 누릅니다.
 5. 성공하면 BIOS를 거치지 않고 Windows로 직접 넘어갑니다. 중간에 Reset을 하지 않습니다.

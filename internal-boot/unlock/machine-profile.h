@@ -1,4 +1,4 @@
-// Copyright (C) Windows GPU UNLOCK contributors. GPL-2.0-only.
+// Copyright (C) Windows GPU Unlock contributors. GPL-2.0-only.
 /*
  * Reviewed single-machine profiles. Every write-enabled build compiles for
  * exactly one profile: all hardware identities, display topology and driver
