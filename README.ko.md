@@ -6,6 +6,7 @@
 
 커뮤니티 기여로 확장하는 실험용 UEFI GPU 언락과 Windows 직접 인계 구현입니다.
 
+[![v0.3.2 릴리스 다운로드](https://img.shields.io/badge/Download-v0.3.2-2E7D32?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)
 [![Discord 커뮤니티 참여](https://img.shields.io/badge/Join%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/WjKsjEqxF)
 [![지원 구성과 호환성 확인](https://img.shields.io/badge/Compatibility-455A64?style=for-the-badge)](docs/COMPATIBILITY.ko.md)
 [![연구와 개선에 기여하기](https://img.shields.io/badge/Contribute-37474F?style=for-the-badge&logo=github&logoColor=white)](docs/CONTRIBUTING.ko.md)
@@ -17,6 +18,7 @@
 | 목표 | 진행 방법 |
 | :--- | :--- |
 | **처음인데 무엇을 보고해야 하나요?** | [초보자 안내: PC 확인 및 결과 공유](docs/START-HERE.ko.md) |
+| **올인원 GUI / 런처를 쓰고 싶어요** | [유틸리티 및 관리 도구 실행](#올인원-gui-및-cli-관리-유틸리티) (`tools/Launch-Utility.cmd`) |
 | **내 PC의 캡처 파일이 이미 있어요** | [기존 파일 오프라인 검사](docs/START-HERE.ko.md#2--기존-파일-검사) |
 | **동작한 구성들을 알고 싶어요** | [보고된 구성과 제한](docs/CONFIRMED-SETUPS.ko.md) |
 | **언락을 조사할 준비가 됐어요** | [정확한 구성과 부팅 경로부터 확인](docs/COMPATIBILITY.ko.md) |
@@ -33,6 +35,58 @@ python -I .\tools\collect_compatibility.py
 
 > [!TIP]
 > Python이나 터미널이 익숙하지 않나요? [단계별 안내](docs/START-HERE.ko.md)에서 시작 방법, 결과 의미, 공유 항목을 설명합니다. 하드웨어 정보를 직접 입력해도 됩니다. 제보에 EFI 테스트는 필요하지 않습니다.
+
+### 올인원 GUI 및 CLI 관리 유틸리티
+
+Windows 환경에서 통합된 엔드투엔드 관리를 원한다면 **Windows GPU UNLOCK 관리 유틸리티**를 사용하세요:
+
+- **Windows 설치 프로그램(독립형 셋업)**:
+  [Windows GPU UNLOCK v0.3.2 릴리스](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)에서 `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe`를 다운로드하거나(또는 `.\installer\build-installer.ps1`로 로컬 빌드) 설치하면 시작 메뉴/바탕 화면 바로 가기, 네이티브 런처(`GpuUnlockUtility.exe`), 선택적 `PATH` 등록용 `gpu-unlock` CLI와 함께 유틸리티를 사용할 수 있습니다. [설치 프로그램 안내](installer/README.md)를 참고하세요.
+
+- **원클릭 배치 런처**:
+  ```bat
+  .\tools\launch-utility.cmd
+  ```
+  *(탐색기에서 더블 클릭하거나 cmd.exe/PowerShell에서 실행합니다. 필요할 때 자동으로 관리자 권한 상승을 요청하며, 진단 전용 읽기 모드로도 실행할 수 있습니다.)*
+
+- **PowerShell 런처**:
+  ```powershell
+  # 다크 테마 WPF 데스크톱 GUI 실행
+  .\tools\launch-utility.ps1
+
+  # 또는 헤드리스 명령줄 모드로 실행 (예: 하드웨어 점검)
+  .\tools\launch-utility.ps1 -Cli -Action Audit
+  ```
+
+#### 앱 스크린샷
+
+| 시스템 및 GPU 점검 | 사전 안전 점검 및 원클릭 에셋 |
+| :---: | :---: |
+| ![시스템 및 GPU 점검](docs/images/utility-system-audit.png) | ![사전 안전 점검](docs/images/utility-preflight-safety.png) |
+
+| USB 언락 배포기 (2단계 헤드리스 경로) | 검증 및 실시간 텔레메트리 |
+| :---: | :---: |
+| ![USB 언락 배포기](docs/images/utility-usb-deployer.png) | ![검증 및 실시간 텔레메트리](docs/images/utility-telemetry.png) |
+
+<details>
+<summary><strong>추가 스크린샷 (오프라인 호환성 검사기 및 긴급 복구)</strong></summary>
+
+| 오프라인 호환성 검사기 | 긴급 복구 |
+| :---: | :---: |
+| ![오프라인 호환성 검사기](docs/images/utility-offline-checker.png) | ![긴급 복구](docs/images/utility-recovery.png) |
+
+</details>
+
+**포함된 기능:**
+- **시스템 및 GPU 점검**: 메인보드, BIOS 버전, CPU, NVIDIA GPU PCI 식별자 토폴로지를 확인합니다.
+- **사전 안전 검증**: Secure Boot 상태, 빠른 시작(`HiberbootEnabled`), BitLocker 암호화 상태, 부트로더 무결성을 점검합니다.
+- **원클릭 펌웨어 에셋 확보**: 필요한 NVIDIA GA102 전용 펌웨어 바이너리(`assets/*.bin`)를 자동으로 다운로드하고 `unlock\assets.json` 기준으로 검증합니다.
+- **USB 언락 배포기**: 연결된 FAT32 USB 드라이브를 자동 감지하고 `BOOTX64.EFI`와 페이로드 에셋을 배치합니다.
+- **오프라인 호환성 검사기**: 부팅 전 EFI 캡처 산출물(`DIAGnn.TXT`, `IMGnn.BIN`, `PROM.BIN`)을 평가하고 JSON 보고서 나란히 비교 기능을 지원합니다.
+- **검증 및 텔레메트리**: 실시간 `nvidia-smi` 센서 정보를 조회하고 cuBLAS 텐서 벤치마크 검증 절차를 안내합니다.
+- **원클릭 긴급 복구**: `bcdedit`를 통해 기본 Windows Boot Manager(`{bootmgr}`)를 UEFI NVRAM 1순위로 복구합니다.
+
+전체 매개변수 참조, 탭별 상세 설명 및 자동화 옵션은 [관리 유틸리티 안내](tools/gpu_unlock_utility/README.md)를 참고하세요.
 
 ## 커뮤니티
 
@@ -55,17 +109,17 @@ PR에 남겨주세요. [커뮤니티 룰 — English](docs/DISCORD-RULES.en.md)�
 | **RTX 3070 Ti 8GB** | 실기기 성공 보고 · 내부 headless | [지원 구성](docs/COMPATIBILITY.ko.md#프로필-2-asus-tuf-b660m-e-d4--rtx-3070-tiaggregate-console) |
 | **RTX 3080 12GB (220a / GA102)** | 기여자 USB 성공; 좁은 실험적 LOCAL 허용, DP 복구 제한 포함 | [정확한 구성과 근거](evidence/b550-3080-12gb-local/README.ko.md) |
 | **기타 RTX 3080 / RTX 3080 Ti** | 비공개/연구 성공 보고; 일반적인 upstream 지원 아님 | [구성 감사](docs/CONFIRMED-SETUPS.ko.md) |
-| **RTX 3090 FE 24GB** | 실기기 성공 기록 · 내부 headless · 기본 프로필 | [지원 구성](docs/COMPATIBILITY.ko.md#프로필-1-asus-tuf-b650m--rtx-3090-fe최초-검증) |
+| **RTX 3090 FE 24GB** | 실기기 성공 기록 · 내부 headless · 최초 B650M AMD 출력 유지 다중 디스플레이 실험 | [지원 구성](docs/COMPATIBILITY.ko.md#프로필-1-asus-tuf-b650m--rtx-3090-fe최초-검증) |
 | **RTX 3090 Ti 24GB** | 실기기 성공 보고 · 정확한 장비별 경로 확인 | [X870 USB](docs/COMPATIBILITY.ko.md#프로필-3-gigabyte-x870-aorus-elite-wifi7--rtx-3090-tiheadless-usb) · [B660M 내부](docs/COMPATIBILITY.ko.md#프로필-6-asus-tuf-b660m-e-d4--colorful-rtx-3090-ti내부) |
 
 정확한 빌드 프로필과 유지관리자·기여자의 시험 근거는 [호환성 문서](docs/COMPATIBILITY.ko.md)에
 정리했습니다. 실기기 결과는 보고 당시의 빌드에 해당합니다. 이후 main의 보강은
 host·빌드 검증을 거쳤으며, **새 실기기 부팅·복구 시험을 한 것은 아닙니다.**
 
-최신 태그 **v0.3.1은 소스 전용 사전 릴리스**입니다. 현재 소스는 그 태그 이후의
-USB 경로와 X870 프로필 등을 포함하며, 이를 새 릴리스가 발행됐다는 뜻으로 읽지 마세요.
-자신의 파티션 GUID로 로컬 빌드해야 합니다. 펌웨어와 개인 파티션 설정이 들어간
-EFI 바이너리는 포함하지 않습니다.
+최신 릴리스는 [**Windows GPU UNLOCK v0.3.2**](https://github.com/ahsanumair/Windows-GPU-UNLOCK/releases/tag/v0.3.2)이며,
+GUI/CLI 관리 유틸리티용 Windows 설치 프로그램과 독립형 수집기 아카이브를 포함합니다.
+사용자 지정 내부/로컬 부트로더는 여전히 자신의 파티션 GUID로 로컬 빌드해야 하며,
+펌웨어 에셋과 개인 파티션 설정이 들어간 EFI 바이너리는 함께 배포하지 않습니다.
 
 [보고된 동작 구성 및 프로필 범위](docs/CONFIRMED-SETUPS.ko.md) · [전체 이슈 감사](docs/ISSUE-AUDIT.ko.md).
 
@@ -77,6 +131,11 @@ EFI 바이너리는 포함하지 않습니다.
 | **Headless USB** | 성공 보고가 있는 RTX 3060 / 3090 Ti 구성; FAT32 USB에 프로필별 wrapper·child 배치 | [Headless USB 안내 — 영어](docs/HEADLESS-USB.en.md) |
 | 기존 내부 AMD 화면 manual / Auto | 최초 B650M 프로필, 메인보드/iGPU 화면 유지, manual은 U 필요 | [기존 내부 부팅 안내](docs/INTERNAL-BOOT.ko.md) |
 | 기존 USB manual | 최초 AMD/iGPU 화면 프로필, U 한 번, 리셋 없이 Boot Override로 Windows | [기존 USB 안내](docs/GUIDE.ko.md) |
+
+메인보드 디스플레이 1대와 RTX 디스플레이 2대를 사용하는 최초 B650M 장비는 선택형
+[AMD 출력 유지 실험](research/amd-retained/README.md)을 참고하세요.
+기록된 비공개 빌드에서 수동 부팅 1회가 성공했으며, 자동 부팅과 통합 개정판은
+별도의 실기기 검증이 필요합니다.
 
 X870·B660-PLUS·H610M은 `Configure.ps1`·`Headless.ps1`에 연결하지 않았으므로 USB 안내를 사용하세요.
 첫 두 프로필도 USB 패키지 빌드는 가능하지만, 기록된 내부 부팅이 USB 경로까지 검증하지는
@@ -210,6 +269,7 @@ Headless는 별도 컴파일 프로필입니다. 정확한 GPU·PROM·PCI 상태
 
 | 경로 | 내용 |
 |---|---|
+| `tools/` | 편의 런처(`Launch-Utility.cmd`/`.ps1`), GUI/CLI 관리 유틸리티, 펌웨어 다운로더 및 호환성 도구 |
 | `internal-boot/`, `research/headless/` | 내부·headless 소스, 로컬 빌드·설치·host 시험 |
 | `unlock/`, `release/` | 보존한 기존 USB 수동 구현과 과거 산출물 |
 | `benchmark/`, `evidence/` | 측정 도구와 선택한 공개 근거 |
@@ -219,7 +279,7 @@ VBIOS 플래싱이나 Windows 드라이버 교체는 절차에 포함하지 않�
 617.14 드라이버는 그대로였습니다. Host mock 시험이 지원 하드웨어를 추가하지는 않습니다.
 새 시스템은 [호환성 보고](docs/CONTRIBUTING.ko.md)와
 [포팅 기준](docs/PORTABILITY.en.md)을 참고하세요.
-검증된 하드웨어 범위 안의 새 PC는 [로컬 프로필 생성 절차](docs/NEW-MACHINE.en.md)를
+검증된 하드웨어 범위 안의 새 PC는 [로컬 프로필 생성 절차](docs/NEW-MACHINE.ko.md)를
 이용할 수 있습니다. 이 실험적 절차는 NVIDIA 디스플레이 장치 정보를 수집하되,
 상세 GPU 읽기는 검토된 PCI·BAR 상태의 단일 RTX 3090 / 3090 Ti, RTX 3060 12GB, RTX 3060 Ti `24c9` 또는 RTX 3070 `2484` 식별자로 제한합니다.
 범용 진단 도구는 관측 조건이 맞으면 상위 PCI 장치 정보도 자동 기록해 메인보드 차이 분석에
