@@ -1939,7 +1939,10 @@ Add-Type -AssemblyName System.Windows.Forms
                                     <TextBlock Text="Python 3 Runtime (Offline Checker &amp; Asset Scripts)" FontWeight="Bold" FontSize="13" Foreground="#CDD6F4"/>
                                     <TextBlock Name="TxtDetailPython" Text="Checking..." FontSize="12" Foreground="#A6ADC8" TextWrapping="Wrap"/>
                                 </StackPanel>
-                                <Button Name="BtnInstallPython" Grid.Column="2" Content="Install Python 3 (winget)" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" VerticalAlignment="Center" Padding="12,6" Visibility="Collapsed"/>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Name="BtnDownloadPython" Content="Download Python" Background="#A6E3A1" Foreground="#11111B" FontWeight="Bold" VerticalAlignment="Center" Padding="12,6" Margin="0,0,8,0" Visibility="Collapsed"/>
+                                    <Button Name="BtnInstallPython" Content="Install Python 3 (winget)" Background="#89B4FA" Foreground="#11111B" FontWeight="Bold" VerticalAlignment="Center" Padding="12,6" Visibility="Collapsed"/>
+                                </StackPanel>
                             </Grid>
                         </Border>
                     </StackPanel>
@@ -2398,6 +2401,7 @@ $btnInstallLlvm = $window.FindName('BtnInstallLlvm')
 $iconPython = $window.FindName('IconPython')
 $txtDetailPython = $window.FindName('TxtDetailPython')
 $btnInstallPython = $window.FindName('BtnInstallPython')
+$btnDownloadPython = $window.FindName('BtnDownloadPython')
 
 # Tab 3
 $comboUsbDrives = $window.FindName('ComboUsbDrives')
@@ -2612,10 +2616,12 @@ function Refresh-PreflightData {
         if ($py.Status -eq 'PASS') {
             $iconPython.Text = "[OK]"; $iconPython.Foreground = [System.Windows.Media.Brushes]::LightGreen
             $btnInstallPython.Visibility = [System.Windows.Visibility]::Collapsed
+            if ($btnDownloadPython) { $btnDownloadPython.Visibility = [System.Windows.Visibility]::Collapsed }
         }
         else {
             $iconPython.Text = "[!]"; $iconPython.Foreground = [System.Windows.Media.Brushes]::Gold
             $btnInstallPython.Visibility = [System.Windows.Visibility]::Visible
+            if ($btnDownloadPython) { $btnDownloadPython.Visibility = [System.Windows.Visibility]::Visible }
         }
     }
 }
@@ -3025,6 +3031,18 @@ $btnInstallLlvm.Add_Click({
                 $btnInstallLlvm.Content = "Install LLVM (winget)"
                 $window.Cursor = [System.Windows.Input.Cursors]::Arrow
             }
+        }
+    })
+
+$btnDownloadPython.Add_Click({
+        $pyUrl = "https://www.python.org/downloads/windows/"
+        Write-GuiLog "Opening Python downloads page: $pyUrl"
+        try {
+            Start-Process $pyUrl
+        }
+        catch {
+            Write-GuiLog "Failed to open Python downloads page: $($_.Exception.Message)"
+            [System.Windows.MessageBox]::Show("Could not open browser automatically.`n`nPlease download Python 3 from:`n$pyUrl", "Download Python", [System.Windows.MessageBoxButton]::OK, [System.Windows.MessageBoxImage]::Information) | Out-Null
         }
     })
 
