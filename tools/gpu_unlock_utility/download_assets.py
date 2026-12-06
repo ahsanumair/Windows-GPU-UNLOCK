@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import urllib.error
 import urllib.request
 import zlib
 
@@ -29,6 +30,9 @@ SRC_SHA256 = "7e118923c7a23edc36114d63273a46e3e04e9af98695a42203e7ac2dfe9fc1dc"
 
 UTILS_URL = "https://archive.cachyos.org/archive/cachyos-v3/nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst"
 UTILS_SHA256 = "e17e7c92eeffa178b0fe1f40eb17a47095f8fc3ce4a77bf115cf5bd5a4df86e9"
+
+UTILS_FALLBACK_URL = "https://archive.archlinux.org/packages/n/nvidia-utils/nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst"
+UTILS_FALLBACK_SHA256 = "c3367ff68632ac7daf6ca50ef7cbdd1cb5d09f7fe0b26125b312c73e52a34cf4"
 
 # V67 Payload Parameters
 PAYLOAD_SIZE = 0xFA00
@@ -258,9 +262,19 @@ def extract_gsp_from_pkg(pkg_path: Path, temp_dir: Path) -> bytes:
 def acquire_all_assets(target_dir: Path, cache_dir: Path = None, keep_cache: bool = False):
     target_dir.mkdir(parents=True, exist_ok=True)
     if cache_dir is None:
-        cache_dir = REPO_ROOT / '.cache' / 'gpu_unlock_downloads'
-    cache_created = not cache_dir.exists()
-    cache_dir.mkdir(parents=True, exist_ok=True)
+        preferred_cache = REPO_ROOT / '.cache' / 'gpu_unlock_downloads'
+        try:
+            preferred_cache.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(dir=preferred_cache, delete=True):
+                pass
+            cache_dir = preferred_cache
+        except PermissionError:
+            cache_dir = Path(tempfile.gettempdir()) / 'gpu_unlock_downloads'
+            cache_dir.mkdir(parents=True, exist_ok=True)
+        cache_created = False
+    else:
+        cache_created = not cache_dir.exists()
+        cache_dir.mkdir(parents=True, exist_ok=True)
     owned_downloads = []
 
     # Fast path: if all target assets are already present and verified, avoid redundant downloads
@@ -327,7 +341,12 @@ def acquire_all_assets(target_dir: Path, cache_dir: Path = None, keep_cache: boo
     else:
         print("\n[3/4] Acquiring nvidia-utils package for GSP firmware...")
         utils_pkg = cache_dir / "nvidia-utils-610.43.03-1-x86_64_v3.pkg.tar.zst"
-        acquire_archive(UTILS_URL, utils_pkg, UTILS_SHA256)
+        try:
+            acquire_archive(UTILS_URL, utils_pkg, UTILS_SHA256)
+        except (urllib.error.HTTPError, urllib.error.URLError) as exc:
+            print(f"[!] Primary mirror unavailable ({exc}); falling back to Arch Linux Archive...")
+            utils_pkg = cache_dir / "nvidia-utils-610.43.03-1-x86_64.pkg.tar.zst"
+            acquire_archive(UTILS_FALLBACK_URL, utils_pkg, UTILS_FALLBACK_SHA256)
         # Never reuse/delete a caller's fixed temp_extract directory.
         with tempfile.TemporaryDirectory(prefix='gpu-unlock-extract-', dir=cache_dir) as temporary:
             gsp_data = extract_gsp_from_pkg(utils_pkg, Path(temporary))

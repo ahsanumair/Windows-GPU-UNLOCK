@@ -1360,10 +1360,18 @@ function Invoke-DownloadAssets {
         throw "download_assets.py not found at $script"
     }
     Write-Host "[+] Executing automated firmware asset download and extraction..." -ForegroundColor Yellow
-    $res = & python -I $script --output $Script:AssetsPath 2>&1
-    if ($LASTEXITCODE -ne 0) {
-        $detail = ($res -join " ")
-        throw "Automated asset acquisition failed: $detail"
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $res = & python -I $script --output $Script:AssetsPath 2>&1
+        $exitCode = $LASTEXITCODE
+    }
+    finally {
+        $ErrorActionPreference = $prevEap
+    }
+    if ($exitCode -ne 0) {
+        $detail = (($res | ForEach-Object { $_.ToString() }) -join "`n").Trim()
+        throw "Automated asset acquisition failed (exit code $exitCode):`n$detail"
     }
     return "All 5 firmware assets downloaded, verified, and placed into assets/."
 }
@@ -2823,9 +2831,21 @@ $btnDownloadAssets.Add_Click({
         $window.Cursor = [System.Windows.Input.Cursors]::Wait
         try {
             $script = Join-Path $scriptDir "download_assets.py"
-            $out = & python -I $script --output $Script:AssetsPath 2>&1
+            $prevEap = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                $out = & python -I $script --output $Script:AssetsPath 2>&1
+                $exitCode = $LASTEXITCODE
+            }
+            finally {
+                $ErrorActionPreference = $prevEap
+            }
             foreach ($line in $out) {
-                Write-GuiLog $line
+                Write-GuiLog ($line.ToString())
+            }
+            if ($exitCode -ne 0) {
+                $tail = (($out | Select-Object -Last 6 | ForEach-Object { $_.ToString() }) -join "`n").Trim()
+                throw "download_assets.py exited with code $exitCode.`n$tail"
             }
             Refresh-PreflightData
             Write-GuiLog "Firmware assets acquired and verified successfully."
