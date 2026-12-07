@@ -47,4 +47,4 @@ benchmark/rtx3080/packages-manifest.json*
 diagnostics/
 diagnostic-captures/
 synthetic-captures/
-distributions/
+distributions/*.exe
