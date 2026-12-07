@@ -4,9 +4,9 @@ This release introduces the **Windows Setup Installer** and the all-in-one **GUI
 
 ## ✨ What's New
 
-### Windows Setup Installer (`Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe`)
-- **Native GUI Launcher (`GpuUnlockUtility.exe`)**: Launches the WPF Management Utility without a flashing console window, requests Administrator elevation via UAC, and falls back cleanly to Standard User Mode if cancelled.
-- **CLI Integration (`gpu-unlock`)**: Optional System `PATH` integration so you can run `gpu-unlock` or `gpu-unlock -Cli -Action Audit` from any terminal.
+### Windows Setup Installer (`Windows-GPU-Ulock-Utility-Setup-0.3.2.exe`)
+- **Native GUI Launcher (`GpuUlockUtility.exe`)**: Launches the WPF Management Utility without a flashing console window, requests Administrator elevation via UAC, and falls back cleanly to Standard User Mode if cancelled.
+- **CLI Integration (`gpu-Ulock`)**: Optional System `PATH` integration so you can run `gpu-Ulock` or `gpu-Ulock -Cli -Action Audit` from any terminal.
 - **Start Menu & Desktop Shortcuts**: Dedicated Administrator Mode and read-only User Mode shortcuts, plus guide and uninstall entries.
 - **Selectable Components**:
   - **Core Utility & Pre-Compiled Bootloader** *(required)*
@@ -16,15 +16,15 @@ This release introduces the **Windows Setup Installer** and the all-in-one **GUI
 - **Unattended Install Support**: Supports standard Inno Setup silent flags (`/VERYSILENT /NORESTART`).
 
 ### All-in-One Management & Deployment Utility (GUI + CLI)
-- **7-Tab WPF Interface** (`tools/gpu_unlock_utility/GpuUnlockUtility.ps1`) with matching CLI actions:
+- **7-Tab WPF Interface** (`tools/gpu_Ulock_utility/GpuUlockUtility.ps1`) with matching CLI actions:
   1. **System & GPU Audit** — WMI/CIM & PCIe `VEN/DEV/SUBSYS` detection for Ampere GPUs
   2. **Pre-Flight Safety** — Secure Boot, BitLocker, and Fast Startup checks
-  3. **USB Unlock Deployer** *(Recommended)* — FAT32 auto-detection and headless USB staging
+  3. **USB Ulock Deployer** *(Recommended)* — FAT32 auto-detection and headless USB staging
   4. **Internal ESP Setup** *(Advanced / Optional)* — BCD boot configuration
   5. **Offline Compatibility Checker & Analyser** — read-only probe capture validation and report comparison
   6. **Verification & Telemetry** — live `nvidia-smi` telemetry and cuBLAS uplift verification
   7. **Emergency Recovery** — 1-click restoration of stock Windows Boot Manager (`{bootmgr}`)
-- Includes companion scripts (`Check-Assets.ps1`, `download_assets.py`, `Launch-Utility.cmd`, `Launch-Utility.ps1`) and full documentation with UI screenshots in `tools/gpu_unlock_utility/README.md`.
+- Includes companion scripts (`Check-Assets.ps1`, `download_assets.py`, `Launch-Utility.cmd`, `Launch-Utility.ps1`) and full documentation with UI screenshots in `tools/gpu_Ulock_utility/README.md`.
 
 ### Hardware, Profile & Boot Improvements (since `v0.3.1`)
 - **Offline Compatibility Reports**: Python-only, read-only checker for probe captures with English/Korean output and schema-validated report comparison (Format-2 JSON, excluding private paths/serials/firmware).
@@ -46,14 +46,14 @@ This release introduces the **Windows Setup Installer** and the all-in-one **GUI
 
 | File | Description | SHA-256 |
 | :--- | :--- | :--- |
-| `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` | Windows 10/11 (64-bit) Installer | `617937c2179f5eec7d6221335f3adb6f9fc05071475fe7d028f91398088e1430` |
-| `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.sha256` | SHA-256 checksum file for the installer | — |
+| `Windows-GPU-Ulock-Utility-Setup-0.3.2.exe` | Windows 10/11 (64-bit) Installer | `617937c2179f5eec7d6221335f3adb6f9fc05071475fe7d028f91398088e1430` |
+| `Windows-GPU-Ulock-Utility-Setup-0.3.2.sha256` | SHA-256 checksum file for the installer | — |
 | `windows-collector-only.zip` | Standalone read-only Windows inventory collector | `e57a97cf8185489da721d343b504677402ab2d38b489db1b7cc6831f932d22a6` |
 | `windows-collector-only.sha256` | SHA-256 checksum file for the collector | — |
 
 ### Verify Download Integrity (PowerShell)
 ```powershell
-(Get-FileHash .\Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe -Algorithm SHA256).Hash
+(Get-FileHash .\Windows-GPU-Ulock-Utility-Setup-0.3.2.exe -Algorithm SHA256).Hash
 ```
 Confirm the output matches:
 ```text
@@ -64,21 +64,21 @@ Confirm the output matches:
 
 ## 🚀 Quick Start
 
-1. Download and run `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` (or run silently via `.\Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe /VERYSILENT /NORESTART`).
-2. Launch **Windows GPU UNLOCK Utility** from the Start Menu or run `gpu-unlock` in a terminal.
-3. Follow the tabs from **System & GPU Audit** → **Pre-Flight Safety** → **USB Unlock Deployer**.
+1. Download and run `Windows-GPU-Ulock-Utility-Setup-0.3.2.exe` (or run silently via `.\Windows-GPU-Ulock-Utility-Setup-0.3.2.exe /VERYSILENT /NORESTART`).
+2. Launch **Windows GPU Ulock Utility** from the Start Menu or run `gpu-Ulock` in a terminal.
+3. Follow the tabs from **System & GPU Audit** → **Pre-Flight Safety** → **USB Ulock Deployer**.
 
 ### Requirements
 - Windows 10 / 11 (64-bit) or Windows Server 2022+ booted in **UEFI / GPT** mode
 - PowerShell 5.1+ (built-in) and Python 3.8+ on `PATH` (for offline capture analysis)
 - NVIDIA Ampere GPU (RTX 3060 / 3070 / 3070 Ti / 3080 / 3090 / 3090 Ti)
-- Optional: LLVM/Clang (`winget install LLVM.LLVM`) if compiling a custom machine-specific unlock bootloader
+- Optional: LLVM/Clang (`winget install LLVM.LLVM`) if compiling a custom machine-specific Ulock bootloader
 
 ---
 
 ## ⚠️ Important Notes
-- **No proprietary firmware blobs are bundled.** Local `assets/*.bin` files and private profiles are excluded; use `Check-Assets.ps1` or see `docs/ASSETS.ko.md` / `tools/gpu_unlock_utility/README.md` for asset verification.
+- **No proprietary firmware blobs are bundled.** Local `assets/*.bin` files and private profiles are excluded; use `Check-Assets.ps1` or see `docs/ASSETS.ko.md` / `tools/gpu_Ulock_utility/README.md` for asset verification.
 - Hardware probing and offline compatibility checks are **strictly read-only** and do not modify GPU ROM.
 - Always keep the **USB route** as your primary deployment method and review the compatibility checks before proceeding.
 
-**Full Changelog**: https://github.com/ahsanumair/Windows-GPU-UNLOCK/compare/v0.3.1...v0.3.2
+**Full Changelog**: https://github.com/ahsanumair/Windows-GPU-Ulock/compare/v0.3.1...v0.3.2
