@@ -35,7 +35,10 @@ $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $installerDir '..'))
 $assetsDir = Join-Path $installerDir 'assets'
 $buildDir = Join-Path $installerDir 'build'
 $launcherCs = Join-Path $installerDir 'launcher\GpuUnlockLauncher.cs'
+$adminManifest = Join-Path $installerDir 'launcher\GpuUnlockLauncher.admin.manifest'
+$userManifest = Join-Path $installerDir 'launcher\GpuUnlockLauncher.user.manifest'
 $launcherExe = Join-Path $buildDir 'GpuUnlockUtility.exe'
+$userLauncherExe = Join-Path $buildDir 'GpuUnlockUtilityUser.exe'
 $iconFile = Join-Path $assetsDir 'gpu-unlock.ico'
 $issFile = Join-Path $installerDir 'GpuUnlockUtility.iss'
 
@@ -64,8 +67,8 @@ else {
     Write-Host "[1/5] Using existing icon and banner assets in $assetsDir" -ForegroundColor DarkGray
 }
 
-# --- Step 2: Compile native GUI launcher ---
-Write-Host "[2/5] Compiling native Windows launcher (GpuUnlockUtility.exe)..." -ForegroundColor Cyan
+# --- Step 2: Compile native GUI launchers ---
+Write-Host "[2/5] Compiling native Windows launchers (GpuUnlockUtility.exe & GpuUnlockUtilityUser.exe)..." -ForegroundColor Cyan
 $cscCandidates = @(
     'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe',
     'C:\Windows\Microsoft.NET\Framework\v4.0.30319\csc.exe'
@@ -75,20 +78,39 @@ if (-not $cscExe) {
     throw "Could not find .NET Framework csc.exe to compile GpuUnlockLauncher.cs."
 }
 
-$cscArgs = @(
+$cscAdminArgs = @(
     '/nologo',
     '/target:winexe',
     '/platform:anycpu',
     '/optimize+',
     "/win32icon:$iconFile",
+    "/win32manifest:$adminManifest",
     "/out:$launcherExe",
     '/reference:System.dll',
     '/reference:System.Windows.Forms.dll',
     $launcherCs
 )
-& $cscExe @cscArgs
+& $cscExe @cscAdminArgs
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $launcherExe)) {
-    throw "Failed to compile GpuUnlockLauncher.cs (exit code $LASTEXITCODE)."
+    throw "Failed to compile GpuUnlockUtility.exe (exit code $LASTEXITCODE)."
+}
+
+$cscUserArgs = @(
+    '/nologo',
+    '/target:winexe',
+    '/platform:anycpu',
+    '/optimize+',
+    '/define:USER_MODE_DEFAULT',
+    "/win32icon:$iconFile",
+    "/win32manifest:$userManifest",
+    "/out:$userLauncherExe",
+    '/reference:System.dll',
+    '/reference:System.Windows.Forms.dll',
+    $launcherCs
+)
+& $cscExe @cscUserArgs
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $userLauncherExe)) {
+    throw "Failed to compile GpuUnlockUtilityUser.exe (exit code $LASTEXITCODE)."
 }
 
 # --- Step 3: Locate Inno Setup 6 compiler ---

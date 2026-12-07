@@ -46,7 +46,7 @@ This release introduces the **Windows Setup Installer** and the all-in-one **GUI
 
 | File | Description | SHA-256 |
 | :--- | :--- | :--- |
-| `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` | Windows 10/11 (64-bit) Installer | `804db80e22fcfaab0c659cf595e431977dfec67ca14e8eb8fc3d6a5bfaa04172` |
+| `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.exe` | Windows 10/11 (64-bit) Installer | `617937c2179f5eec7d6221335f3adb6f9fc05071475fe7d028f91398088e1430` |
 | `Windows-GPU-UNLOCK-Utility-Setup-0.3.2.sha256` | SHA-256 checksum file for the installer | — |
 | `windows-collector-only.zip` | Standalone read-only Windows inventory collector | `e57a97cf8185489da721d343b504677402ab2d38b489db1b7cc6831f932d22a6` |
 | `windows-collector-only.sha256` | SHA-256 checksum file for the collector | — |
@@ -57,7 +57,7 @@ This release introduces the **Windows Setup Installer** and the all-in-one **GUI
 ```
 Confirm the output matches:
 ```text
-804db80e22fcfaab0c659cf595e431977dfec67ca14e8eb8fc3d6a5bfaa04172
+617937c2179f5eec7d6221335f3adb6f9fc05071475fe7d028f91398088e1430
 ```
 
 ---

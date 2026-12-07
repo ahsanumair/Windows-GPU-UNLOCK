@@ -24,7 +24,11 @@ namespace GpuUnlockLauncher
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
+#if USER_MODE_DEFAULT
+            bool userMode = true;
+#else
             bool userMode = false;
+#endif
             foreach (string arg in args)
             {
                 if (string.Equals(arg, "--user", StringComparison.OrdinalIgnoreCase) ||

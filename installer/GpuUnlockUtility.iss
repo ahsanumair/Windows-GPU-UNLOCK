@@ -89,8 +89,9 @@ Name: "{app}\internal-boot\boot\build"; Permissions: users-modify
 Name: "{app}\research\profile\local"; Permissions: users-modify
 
 [Files]
-; Native GUI launcher & CLI shim
+; Native GUI launchers & CLI shim
 Source: "{#StagingDir}\GpuUnlockUtility.exe"; DestDir: "{app}"; Components: core; Flags: ignoreversion
+Source: "{#StagingDir}\GpuUnlockUtilityUser.exe"; DestDir: "{app}"; Components: core; Flags: ignoreversion
 Source: "bin\gpu-unlock.cmd"; DestDir: "{app}\bin"; Components: core; Flags: ignoreversion
 Source: "assets\gpu-unlock.ico"; DestDir: "{app}\assets-ui"; Components: core; Flags: ignoreversion
 
@@ -129,22 +130,17 @@ Source: "{#RepoRoot}\benchmark\*"; DestDir: "{app}\benchmark"; Components: bench
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU Unlock Management & Deployment Utility (Administrator)"
-Name: "{group}\{#AppName} (User Mode)"; Filename: "{app}\GpuUnlockUtility.exe"; Parameters: "--user"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU Unlock Utility in Read-Only User Mode"
+Name: "{group}\{#AppName} (User Mode)"; Filename: "{app}\GpuUnlockUtilityUser.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtilityUser.exe"; Comment: "Launch Windows GPU Unlock Utility in Read-Only User Mode"
 Name: "{group}\Management Utility Guide"; Filename: "{app}\tools\gpu_unlock_utility\README.md"; WorkingDir: "{app}"
 Name: "{group}\Open Installation Folder"; Filename: "{app}"
 Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Tasks: desktopicon; Comment: "Launch Windows GPU Unlock Management & Deployment Utility"
 
 [Run]
-Filename: "{app}\GpuUnlockUtility.exe"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent unchecked
+Filename: "{app}\GpuUnlockUtility.exe"; Description: "Launch {#AppName}"; Flags: nowait postinstall skipifsilent runascurrentuser unchecked
 
 [UninstallDelete]
-Type: filesandordirs; Name: "{app}\.cache"
-Type: filesandordirs; Name: "{app}\internal-boot\boot\build"
-Type: filesandordirs; Name: "{app}\research\profile\local"
-Type: filesandordirs; Name: "{app}\tools\__pycache__"
-Type: filesandordirs; Name: "{app}\tools\gpu_unlock_utility\__pycache__"
-Type: filesandordirs; Name: "{app}\research\profile\__pycache__"
+Type: filesandordirs; Name: "{app}"
 
 [Code]
 const
@@ -331,5 +327,6 @@ begin
   if CurUninstallStep = usPostUninstall then
   begin
     RemoveFromSystemPath(ExpandConstant('{app}\bin'));
+    DelTree(ExpandConstant('{app}'), True, True, True);
   end;
 end;

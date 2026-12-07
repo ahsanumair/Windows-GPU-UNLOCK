@@ -15,5 +15,12 @@ if "%~1"=="" (
     )
 )
 
+if /I "%~1"=="--user" (
+    if exist "%APP_ROOT%\GpuUnlockUtilityUser.exe" (
+        start "" "%APP_ROOT%\GpuUnlockUtilityUser.exe"
+        exit /b 0
+    )
+)
+
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SCRIPT%" %*
 exit /b %errorlevel%
