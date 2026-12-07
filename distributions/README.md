@@ -55,7 +55,7 @@ This release introduces the **Windows Setup Installer** and the all-in-one **GUI
 ```
 Confirm the output matches:
 ```text
-617937c2179f5eec7d6221335f3adb6f9fc05071475fe7d028f91398088e1430
+3deb31e050f2355d0515f90f5545b627097ff0ec9762ae08d0aa5154d7264361
 ```
 
 ---

@@ -89,9 +89,8 @@ Name: "{app}\internal-boot\boot\build"; Permissions: users-modify
 Name: "{app}\research\profile\local"; Permissions: users-modify
 
 [Files]
-; Native GUI launchers & CLI shim
+; Native GUI launcher & CLI shim
 Source: "{#StagingDir}\GpuUnlockUtility.exe"; DestDir: "{app}"; Components: core; Flags: ignoreversion
-Source: "{#StagingDir}\GpuUnlockUtilityUser.exe"; DestDir: "{app}"; Components: core; Flags: ignoreversion
 Source: "bin\gpu-unlock.cmd"; DestDir: "{app}\bin"; Components: core; Flags: ignoreversion
 Source: "assets\gpu-unlock.ico"; DestDir: "{app}\assets-ui"; Components: core; Flags: ignoreversion
 
@@ -130,7 +129,7 @@ Source: "{#RepoRoot}\benchmark\*"; DestDir: "{app}\benchmark"; Components: bench
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\GpuUnlockUtility.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU Unlock Management & Deployment Utility (Administrator)"
-Name: "{group}\{#AppName} (User Mode)"; Filename: "{app}\GpuUnlockUtilityUser.exe"; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtilityUser.exe"; Comment: "Launch Windows GPU Unlock Utility in Read-Only User Mode"
+Name: "{group}\{#AppName} (User Mode)"; Filename: "{sys}\WindowsPowerShell\v1.0\powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -STA -File ""{app}\tools\gpu_unlock_utility\GpuUnlockUtility.ps1"""; WorkingDir: "{app}"; IconFilename: "{app}\GpuUnlockUtility.exe"; Comment: "Launch Windows GPU Unlock Utility in Read-Only User Mode"
 Name: "{group}\Management Utility Guide"; Filename: "{app}\tools\gpu_unlock_utility\README.md"; WorkingDir: "{app}"
 Name: "{group}\Open Installation Folder"; Filename: "{app}"
 Name: "{group}\{cm:UninstallProgram,{#AppName}}"; Filename: "{uninstallexe}"
